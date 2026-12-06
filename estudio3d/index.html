@@ -466,7 +466,7 @@ function summary(){
   const pat=patName(st.pattern),orig=st.pattern==='original';
   const dot=c=>`<i style="background:${c}"></i>`;
   const rows=[['Modelo',`${MODELS[st.model].name} · ${MODELS[st.model].sub}`],['Estampa',orig?'Original do modelo':pat]];
-  if(!orig)rows.push(['Camisa',colorName(st.c1)+dot(st.c1)],['Detalhes',colorName(st.c2)+dot(st.c2)],['Mangas',colorName(st.c3)+dot(st.c3)],['Short',colorName(st.cs)+dot(st.cs)],['Meião',colorName(st.cm)+dot(st.cm)]);
+  if(!orig)rows.push(['Camisa',colorName(st.c1)+dot(st.c1)],(isEst(st.pattern)?['Cores da estampa',(st.ec||[]).map(c=>dot(c)).join('')]:['Detalhes',colorName(st.c2)+dot(st.c2)]),['Mangas',colorName(st.c3)+dot(st.c3)],['Short',colorName(st.cs)+dot(st.cs)],['Meião',colorName(st.cm)+dot(st.cm)]);
   rows.push(['Escudo',st.crest?'Enviado':'—']);
   const sp=SLOTS.filter(([k])=>st.sp[k]).map(([k,n])=>`${n}: ${st.sp[k].text||'logo'}`);
   rows.push(['Patrocínios',sp.length?sp.length+'':'—']);if(st.nome||st.numero)rows.push(['Nome / nº',`${st.nome||'—'} ${st.numero||''}`],['Fonte',FONTS[st.font][0]]);
