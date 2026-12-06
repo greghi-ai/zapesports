@@ -116,7 +116,8 @@ main{position:relative;background:radial-gradient(ellipse at 50% 45%,#24211b 0%,
     <div class="g" id="estG"><h4>Estampas ZAPE</h4><div class="pats" id="ests"></div></div>
     <div class="g"><h4>Estampa <span id="pName"></span></h4><div class="pats" id="pats"></div></div>
     <div class="g"><h4>Cor da camisa <span id="n-c1"></span></h4><div class="sw" data-k="c1"></div></div>
-    <div class="g"><h4>Cor dos detalhes <span id="n-c2"></span></h4><div class="sw" data-k="c2"></div></div>
+    <div id="estCols"></div>
+    <div class="g" id="gC2"><h4>Cor dos detalhes <span id="n-c2"></span></h4><div class="sw" data-k="c2"></div></div>
     <div class="g"><h4>Cor das mangas <span id="n-c3"></span></h4><div class="sw" data-k="c3"></div></div>
     <div class="g"><h4>Cor do short <span id="n-cs"></span></h4><div class="sw" data-k="cs"></div></div>
     <div class="g"><h4>Cor do meião <span id="n-cm"></span></h4><div class="sw" data-k="cm"></div></div>
@@ -180,8 +181,39 @@ const MODELS={
 const COLORS=[['Preto','#141414'],['Branco','#f4f4f2'],['Cinza','#8a8a8a'],['Vermelho','#c8102e'],['Vinho','#6d1a2b'],['Laranja','#ee6a1b'],['Amarelo','#f6c800'],['Dourado','#daa520'],['Verde','#0f7a3a'],['Verde-limão','#79d12b'],['Celeste','#5ab0e8'],['Azul-royal','#1f4fd6'],['Marinho','#12224a'],['Roxo','#5b2a9a'],['Rosa','#e0479e']];
 const PATTERNS=[['original','Original'],['liso','Liso'],['listras','Listras'],['faixa','Faixa'],['degrade','Degradê'],['diagonal','Diagonal'],['meio','Meio a meio'],['xadrez','Xadrez'],['ombro','Ombros']];
 // estampas prontas do designer: camada base (cor 1) + detalhe (cor 2), uma máscara por estampa/molde
+// estampas prontas do designer: cor base + uma cor por camada de detalhe (máscara + luz), e opcionalmente um mapa de textura
 const ESTAMPAS=[
- {id:'zape01',model:'m23',name:'ZAPE 01',c1:'#025c16',c2:'#62c91c'}
+ {id:'zape01',model:'m23',name:'ZAPE 01',cols:['#025c16','#62c91c']},
+ {id:'zape01',model:'fusion',name:'ZAPE 01',cols:['#480070', '#47006f', '#1a002a', '#f3ce87'],shade:1},
+ {id:'zape02',model:'fusion',name:'ZAPE 02',cols:['#034bdb', '#808080', '#fefefe', '#0b1e9c', '#fefefe']},
+ {id:'zape03',model:'fusion',name:'ZAPE 03',cols:['#000000', '#808080', '#00983b', '#020000', '#000000'],shade:1},
+ {id:'zape04',model:'fusion',name:'ZAPE 04',cols:['#000000', '#f9fa00', '#191919', '#ffff0f']},
+ {id:'zape05',model:'fusion',name:'ZAPE 05',cols:['#ff6600', '#da5700', '#000000']},
+ {id:'zape06',model:'fusion',name:'ZAPE 06',cols:['#000000', '#808080', '#98fd00'],shade:1},
+ {id:'zape07',model:'fusion',name:'ZAPE 07',cols:['#cd9933', '#808080', '#946432', '#000000'],shade:1},
+ {id:'zape08',model:'fusion',name:'ZAPE 08',cols:['#00c868', '#808080', '#8ee9a3', '#000000'],shade:1},
+ {id:'zape09',model:'fusion',name:'ZAPE 09',cols:['#c7001d', '#a20017', '#ff0400', '#fefefe']},
+ {id:'zape10',model:'fusion',name:'ZAPE 10',cols:['#ffffff', '#b3b3b3', '#b2b2b2']},
+ {id:'zape11',model:'fusion',name:'ZAPE 11',cols:['#333333', '#7f7f7f', '#b2b2b2']},
+ {id:'zape12',model:'fusion',name:'ZAPE 12',cols:['#11163c', '#0d1030', '#9d0000', '#990000', '#101840']},
+ {id:'zape13',model:'fusion',name:'ZAPE 13',cols:['#680000', '#131313']},
+ {id:'zape14',model:'fusion',name:'ZAPE 14',cols:['#003334', '#e5e5e4', '#e5e5e5', '#000000', '#003233']},
+ {id:'zape15',model:'fusion',name:'ZAPE 15',cols:['#10019c', '#b90005']},
+ {id:'zape16',model:'fusion',name:'ZAPE 16',cols:['#333300', '#cfa245'],shade:1},
+ {id:'zape17',model:'fusion',name:'ZAPE 17',cols:['#00ccff', '#fefefe']},
+ {id:'zape18',model:'fusion',name:'ZAPE 18',cols:['#442b7f', '#cc9832', '#fefefe']},
+ {id:'zape19',model:'fusion',name:'ZAPE 19',cols:['#b81214', '#970f0f', '#808080', '#000000', '#fefefe'],shade:1},
+ {id:'zape20',model:'fusion',name:'ZAPE 20',cols:['#ffffff', '#8b283a', '#00704a']},
+ {id:'zape21',model:'fusion',name:'ZAPE 21',cols:['#ffffff', '#1a2a43', '#008639', '#df0012', '#fefefe', '#c5a830']},
+ {id:'zape22',model:'fusion',name:'ZAPE 22',cols:['#ac031a', '#fc9200']},
+ {id:'zape23',model:'fusion',name:'ZAPE 23',cols:['#002073', '#043adb', '#013ddd', '#025bfb', '#005af8']},
+ {id:'zape24',model:'fusion',name:'ZAPE 24',cols:['#ffffff', '#4c4c4c', '#1c1c1c']},
+ {id:'zape25',model:'fusion',name:'ZAPE 25',cols:['#ffffff', '#01b4b1']},
+ {id:'zape26',model:'fusion',name:'ZAPE 26',cols:['#bd2e32', '#962a2a', '#fefefe', '#000000', '#bc2d31']},
+ {id:'zape27',model:'fusion',name:'ZAPE 27',cols:['#00003c', '#0768e8', '#ffffff']},
+ {id:'zape28',model:'fusion',name:'ZAPE 28',cols:['#fd1000', '#000000', '#808080', '#fc0f00', '#ffffff']},
+ {id:'zape29',model:'fusion',name:'ZAPE 29',cols:['#003334', '#000000', '#fc0f00', '#002524']},
+ {id:'zape30',model:'fusion',name:'ZAPE 30',cols:['#ffffff', '#b6b6b6', '#000000', '#303030']}
 ];
 const isEst=p=>p.startsWith('est:'),estOf=p=>ESTAMPAS.find(e=>'est:'+e.id===p);
 const patName=p=>isEst(p)?(estOf(p)||{}).name:PATTERNS.find(x=>x[0]===p)[1];
@@ -249,7 +281,12 @@ async function loadMannequin(){
   manData={body:mk(IB),shoes:mk(IS)};return manData;
 }
 const estMask={};
-async function getEst(e){const k=e.model+'_'+e.id;if(estMask[k])return estMask[k];const im=await loadImg(`tex/est/${k}.png`);
+async function getEst(e){const k=e.model+'_'+e.id;if(estMask[k])return estMask[k];
+  const rd=async(src,both)=>{const im=await loadImg(src);const c=document.createElement('canvas');c.width=c.height=BASE;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,BASE,BASE);
+    const d=x.getImageData(0,0,BASE,BASE).data,A=new Uint8Array(BASE*BASE),F=both?new Uint8Array(BASE*BASE):null;for(let i=0;i<A.length;i++){A[i]=d[i*4];if(F)F[i]=d[i*4+1];}return {A,F};};
+  const n=e.cols.length-1,L=await Promise.all(Array.from({length:n},(_,i)=>rd(`tex/est/${k}_${i+1}.png`,true)));
+  const S=e.shade?(await rd(`tex/est/${k}_s.png`,false)).A:null;estMask[k]={L,S};return estMask[k];}
+async function getEstOld(e){const k=e.model+'_'+e.id;if(estMask[k])return estMask[k];const im=await loadImg(`tex/est/${k}.png`);
   const c=document.createElement('canvas');c.width=c.height=BASE;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,BASE,BASE);
   const d=x.getImageData(0,0,BASE,BASE).data,a=new Uint8Array(BASE*BASE);for(let i=0;i<a.length;i++)a[i]=d[i*4];estMask[k]=a;return a;}
 const origImg={};
@@ -278,7 +315,7 @@ function patternValue(p,x,y){ // x,y in 0..1 inside a body piece; return 0 (c1) 
 function paintBase(D){
   const M=cache[st.model];const {mask,meta}=M;const P=meta.pieces;
   const img=bctx.createImageData(BASE,BASE),d=img.data,nz=getNoise();
-  const c1=hex(st.c1),c2=hex(st.c2),c3=hex(st.c3),cs=hex(st.cs),cm=hex(st.cm);
+  const c1=hex(st.c1),c2=hex(st.c2),c3=hex(st.c3),cs=hex(st.cs),cm=hex(st.cm),EC=(st.ec||[]).map(hex);
   const box=P.map(p=>[p.x0*BASE,p.y0*BASE,(p.x1-p.x0)*BASE,(p.y1-p.y0)*BASE,p.side,p.zmax]);
   // stripes alignment: use the piece's own box; the back is mirrored so the pattern reads the same from behind
   for(let y=0;y<BASE;y++){
@@ -293,7 +330,10 @@ function paintBase(D){
           case 'short':col=cs;break;
           case 'sock':col=cm;break;
         }
-        if(D){const t=D[k]/255;if(p.role==='trim')col=c1;if(t>0)col=[col[0]+(c2[0]-col[0])*t,col[1]+(c2[1]-col[1])*t,col[2]+(c2[2]-col[2])*t];}
+        if(D){if(p.role==='trim')col=c1;
+          for(let j=0;j<D.L.length;j++){const a=D.L[j].A[k];if(!a)continue;const t=a/255,f=D.L[j].F[k]/127.5,ec=EC[j];
+            col=[col[0]+(Math.min(255,ec[0]*f)-col[0])*t,col[1]+(Math.min(255,ec[1]*f)-col[1])*t,col[2]+(Math.min(255,ec[2]*f)-col[2])*t];}
+          if(D.S){const s2=D.S[k]/127.5;col=[Math.min(255,col[0]*s2),Math.min(255,col[1]*s2),Math.min(255,col[2]*s2)];}}
       }
       shade=0.965+0.05*nz[k];
       const o=k*4;d[o]=col[0]*shade;d[o+1]=col[1]*shade;d[o+2]=col[2]*shade;d[o+3]=255;
@@ -337,7 +377,7 @@ let paintQueued=false;function repaint(){if(paintQueued)return;paintQueued=true;
 function clear(g){while(g.children.length)g.children.pop();}
 async function build(id){
   const L=document.getElementById('load');L.style.display='grid';
-  st.model=id;if(isEst(st.pattern)&&(estOf(st.pattern)||{}).model!==id){st.pattern='liso';$$('.pat').forEach(x=>x.classList.toggle('on',x.dataset.p==='liso'));}renderEsts();
+  st.model=id;if(isEst(st.pattern)&&(estOf(st.pattern)||{}).model!==id){st.pattern='liso';$$('.pat').forEach(x=>x.classList.toggle('on',x.dataset.p==='liso'));}renderEsts();renderEstCols();
   const [M]=await Promise.all([loadModel(id),loadMannequin()]);
   await paintTexture();
   Object.values(parts).forEach(clear);
@@ -379,22 +419,29 @@ function drawPatPreview(cv,p){const g=cv.getContext('2d'),W=cv.width,H=cv.height
   g.putImageData(img,0,0);}
 const patBox=$('#pats');
 PATTERNS.forEach(([k,n])=>{const b=document.createElement('button');b.className='pat'+(k===st.pattern?' on':'');b.dataset.p=k;const cv=document.createElement('canvas');cv.width=72;cv.height=60;b.append(cv,document.createTextNode(n));
-  b.onclick=()=>{st.pattern=k;$$('.pat').forEach(x=>x.classList.toggle('on',x===b));repaint();};patBox.appendChild(b);});
+  b.onclick=()=>{st.pattern=k;renderEstCols();$$('.pat').forEach(x=>x.classList.toggle('on',x===b));repaint();};patBox.appendChild(b);});
 renderEsts();
 function renderEsts(){const box=$('#ests');box.innerHTML='';const list=ESTAMPAS.filter(e=>e.model===st.model);$('#estG').classList.toggle('none',!list.length);
   list.forEach(e=>{const b=document.createElement('button');b.className='pat est'+(st.pattern==='est:'+e.id?' on':'');b.dataset.p='est:'+e.id;b.innerHTML=`<img src="tex/est/th_${e.model}_${e.id}.jpg" alt="">${e.name}`;
-    b.onclick=()=>{st.pattern='est:'+e.id;Object.assign(st,{c1:e.c1,c2:e.c2,c3:e.c3||e.c1,cs:e.cs||e.c1,cm:e.cm||e.c1,sync3:true});$$('.pat').forEach(x=>x.classList.toggle('on',x===b));syncSwatches();refreshPats();repaint();};box.appendChild(b);});}
+    b.onclick=()=>{st.pattern='est:'+e.id;const c0=e.cols[0];Object.assign(st,{c1:c0,c3:c0,cs:c0,cm:c0,ec:e.cols.slice(1),sync3:true});renderEstCols();$$('.pat').forEach(x=>x.classList.toggle('on',x===b));syncSwatches();refreshPats();repaint();};box.appendChild(b);});}
 function refreshPats(){$$('#pats .pat').forEach(b=>drawPatPreview(b.querySelector('canvas'),b.dataset.p));}
 // swatches
 function colorName(h){const f=COLORS.find(c=>c[1].toLowerCase()===h.toLowerCase());return f?f[0]:h.toUpperCase();}
+function fillSw(box){const k=box.dataset.k;
+  COLORS.forEach(([n,c])=>{const b=document.createElement('button');b.title=n;b.style.background=c;b.dataset.c=c;b.onclick=()=>setColor(k,c);box.appendChild(b);});
+  const l=document.createElement('label');l.className='pick';l.title='Outra cor';l.innerHTML='+<input type="color">';l.querySelector('input').oninput=e=>setColor(k,e.target.value);box.appendChild(l);}
+const getC=k=>k[0]==='e'&&k.length<4&&/\d/.test(k[1])?(st.ec||[])[+k.slice(1)]||'#000000':st[k];
+function renderEstCols(){const box=$('#estCols');box.innerHTML='';const e=isEst(st.pattern)&&estOf(st.pattern);$('#gC2').style.display=e?'none':'';if(!e)return;
+  (st.ec||[]).forEach((c,i)=>{const g=document.createElement('div');g.className='g';g.innerHTML=`<h4>Cor ${i+2} da estampa <span id="n-e${i}"></span></h4><div class="sw" data-k="e${i}"></div>`;box.appendChild(g);fillSw(g.querySelector('.sw'));});syncSwatches();}
 $$('.sw[data-k]').forEach(box=>{const k=box.dataset.k;
   COLORS.forEach(([n,c])=>{const b=document.createElement('button');b.title=n;b.style.background=c;b.dataset.c=c;b.onclick=()=>setColor(k,c);box.appendChild(b);});
   const l=document.createElement('label');l.className='pick';l.title='Outra cor';l.innerHTML='+<input type="color">';l.querySelector('input').oninput=e=>setColor(k,e.target.value);box.appendChild(l);});
 function setColor(k,c){
+  if(/^e\d$/.test(k)){st.ec=[...(st.ec||[])];st.ec[+k[1]]=c;syncSwatches();repaint();return;}
   st[k]=c;if(k==='c1'&&st.sync3)st.c3=c;if(k==='c3')st.sync3=(c===st.c1);
   if(st.pattern==='original'){st.pattern='liso';$$('.pat').forEach(x=>x.classList.toggle('on',x.dataset.p==='liso'));}
   syncSwatches();refreshPats();repaint();}
-function syncSwatches(){$$('.sw[data-k]').forEach(box=>{const k=box.dataset.k;box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===st[k].toLowerCase()));$('#n-'+k).textContent=colorName(st[k]);});}
+function syncSwatches(){$$('.sw[data-k]').forEach(box=>{const k=box.dataset.k,v=getC(k);box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===v.toLowerCase()));const n=$('#n-'+k);if(n)n.textContent=colorName(v);});}
 // crest
 {const slot=$('.slot[data-s=crest]'),inp=slot.querySelector('input[type=file]'),th=slot.querySelector('.thumb'),ti=th.querySelector('img');let raw=null;
   const apply=()=>{if(!raw){st.crest=null;th.classList.remove('on');repaint();return;}st.crest=$('#rmbg').checked?removeBg(raw):raw;ti.src=st.crest.toDataURL?st.crest.toDataURL():raw.src;th.classList.add('on');repaint();};
@@ -426,7 +473,8 @@ function summary(){
   $('#sum').innerHTML=rows.map(r=>`<div>${r[0]}<b>${r[1]}</b></div>`).join('');
   $('#mName').textContent=MODELS[st.model].name;$('#pName').textContent=pat;
   const lines=[`Olá, ZAPE! Montei meu uniforme no site:`,`• Modelo: ${MODELS[st.model].name} (${MODELS[st.model].sub})`,`• Estampa: ${orig?'original do modelo':pat}`];
-  if(!orig)lines.push(`• Cores: camisa ${colorName(st.c1)}, detalhes ${colorName(st.c2)}, mangas ${colorName(st.c3)}, short ${colorName(st.cs)}, meião ${colorName(st.cm)}`);
+  if(!orig&&isEst(st.pattern))lines.push(`• Cores: base ${colorName(st.c1)}${(st.ec||[]).map((c,i)=>`, cor ${i+2} ${colorName(c)}`).join('')}, mangas ${colorName(st.c3)}, short ${colorName(st.cs)}, meião ${colorName(st.cm)}`);
+  else if(!orig)lines.push(`• Cores: camisa ${colorName(st.c1)}, detalhes ${colorName(st.c2)}, mangas ${colorName(st.c3)}, short ${colorName(st.cs)}, meião ${colorName(st.cm)}`);
   lines.push(`• Escudo: ${st.crest?'vou enviar o arquivo':'não'}`);if(sp.length)lines.push(`• Patrocínios: ${sp.join('; ')}`);if(st.nome||st.numero)lines.push(`• Nome/número: ${st.nome} ${st.numero} (fonte: ${FONTS[st.font][1]?FONTS[st.font][0]:'outra, vou enviar aqui'})`);
   lines.push('Quero um orçamento.');
   $('#wa').href=WA_LINK;$('#wa').dataset.msg=lines.join('\n');
