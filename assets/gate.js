@@ -1,6 +1,6 @@
 /* Área restrita durante a construção: só quem fez login de administrador vê as páginas internas. */
 (function(){
-  var K='zapeAdmin',H='5eccc2d72d53bce94164a355ab83a1877e4ce09d7452b201cc7cd08ee24ec6a8';
+  var K='zapeAdmin',H='25e3af0f1b618593936d00befdbdc8574d8a284af40b88bf896569e7491c5f5b';
   var s=document.currentScript,home=(s&&s.getAttribute('data-home'))||'./';
   var ok=false;try{ok=localStorage.getItem(K)===H}catch(e){}
   if(!ok){document.documentElement.style.visibility='hidden';location.replace(home+'?login&next='+encodeURIComponent(location.pathname+location.search+location.hash));return;}
